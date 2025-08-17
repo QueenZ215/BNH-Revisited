@@ -4,89 +4,54 @@
     <meta charset="UTF-8">
     <meta name="author" content="Zoe Coolbaugh">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
     <title>Bear Ninja Hunter Game</title>
 </head>
 <body>
-    <h1>Bear Ninja Hunter</h1>
-    <p id="gameOutput">Game results will appear here.</p>
+    <main class="wrap">
+    <h2>Bear Ninja Hunter</h2>
+    <p class="tagline">Play against the computer!</p>
+    <div class="rules">
+      <ul>
+        <li>The Bear Beats the Ninja.</li>
+        <li>The Hunter beats the Bear.</li>
+        <li>And the Ninja beats the Hunter.</li>
+      </ul>
+    </div>
+    <p class="choose">Click a button below to select your choice.</p>
+    
+    <hr class="bar">
+     
+    <div class="btn-row" role="group" aria-label="Choices">
+      <button class="choice" data-pick="Bear">Bear</button>
+      <button class="choice" data-pick="Ninja">Ninja</button>
+      <button class="choice" data-pick="Hunter">Hunter</button>
+    </div>
+    
+    <hr class="bar">
+    
+    <section id="results" aria-live="polite" hidden>
+      <p class="line"><strong id="youLine"></strong></p>
+      <p class="line"><strong id="cpuLine"></strong></p>
+      <p class="line win" id="winnerLine"></p>
+    </section>
+    
+    <div id="counters" class="counters" hidden>
+      <p>Your Wins: <span id="pwins">0</span></p>
+      <p>Computer Wins: <span id="cwins">0</span></p>
+    </div>
+    
+    <hr class="bar" id="againBreak" hidden>
+    
+    <div class="again" id="againArea" hidden>
+      <button id="playAgain">Play Again?</button>
+      <button id="endSession" class="linky" title="Clears totals">End session</button>
+    </div>
+    
+    <hr class="bar" id="againBreak2" hidden>
 
-    <script>
-        var again=true;
 
-        //Welcome ask for name
-        var gameoptions = ["bear","ninja","hunter"];
-        let pname = prompt("Welcome to Bear Hunter Ninja! Please enter your name to get started:");
-        if (pname === null){
-            document.getElementById("gameOutput").innerHTML = "Please Press F5 to Play Again.";
-            again = false;
-        }else if(pname.trim()==="") {
-            document.getElementById("gameOutput").innerHTML = "Invalid Entry<br>Please Press F5 to Play Again.";
-            again = false;            
-        }
-        //display name and move on to game
-        while (again){
-        alert(`Hi ${pname} Let's Play!!`);
-        //ask player to chose Bear Ninja or Hunter
-        let cchoice = gameoptions[Math.floor(Math.random()*3)];
-        let pchoice = prompt("Who are you Bear, Ninja, or Hunter?");
-        // if player clicks cancle it will return null if they click ok with no text trimmed it will be "" this displays error messages.
-        if (pname === null){
-            document.getElementById("gameOutput").innerHTML = "Please Press F5 to Play Again.";
-            break;
-         }
-        //  clean up player entry change all to lowercase to match game logic rules trim off any extra white space.  
-        pchoice = pchoice.toLowerCase().trim();
-
-        //game logic Bear beats Ninja, Ninja beats Hunter, and Hunter beats Bear. 
-        let winner;
-        // if player and computer are the same its a tie. 
-        if (pchoice === cchoice) {
-            winner = "It's a tie!"
-        } else if (
-            //all the player win combnations  AND for the choices and OR for each possiability
-            (pchoice === "bear" && cchoice === "ninja") || 
-            (pchoice === "ninja" && cchoice === "hunter") || 
-            (pchoice === "hunter" && cchoice === "bear")){
-                winner = "You Win!!"
-        } else if (
-            // all computer win combnations same as above just with the computer winning
-            (pchoice === "bear" && cchoice === "hunter") || 
-            (pchoice === "ninja" && cchoice === "bear") || 
-            (pchoice === "hunter" && cchoice === "ninja")){
-                winner = "You Lose!!"
-        // this error will cover any thing other then 3 choices as well as empty
-        }else {
-                document.getElementById("gameOutput").innerHTML = "Invalid Entry<br>Please Press F5 to Play Again.";
-                break;
-            }
-        // setting variables to be displayed to html console 
-        let result = `${pname}, you picked ${pchoice}!<br>The Computer picked ${cchoice}!<br>${winner}`;
-        let resultcon = `${pname}, you picked ${pchoice}!\nThe Computer picked ${cchoice}!\n${winner}`;
-        // alert as a workaround to prompt not displaying html before loop prompt
-        alert(`${pname}, you picked ${pchoice}!\nThe Computer picked ${cchoice}!\n${winner}`);
-        
-        //message to the HTML page
-        document.getElementById("gameOutput").innerHTML = result;
-        //message to console
-        console.log(resultcon);
-        let choice = prompt(`${pname}, would you like to play again, Yes or No?`);
-        if (choice === null) {
-            document.getElementById("gameOutput").innerHTML = "Please Press F5 to Play Again.";
-            again = false;
-        }else {
-            choice = choice.toLowerCase().trim()
-            if (choice === "yes" ) {
-                again = true;
-            }
-            else if (choice === "no"){
-                again = false ;
-            }else {
-            again = false;
-            document.getElementById("gameOutput").innerHTML = "Invalid Entry<br>Please Press F5 to Play Again.";
-            }
-        }
-            
-        }
-    </script>
+    </main>
+    <script src="js/script.js"></script>
 </body>
 </html>
